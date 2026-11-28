@@ -1,5 +1,18 @@
 # Cambios
 
+## 3.9.3 — 2026-11-28
+- Solo documentación (la app no cambia). README: instrucciones de pruebas para entornos con Chromium preinstalado y para las pruebas estáticas de RLS (con su límite), ejemplos con `Travel-OS` (nombre real del repositorio) y lista exacta de secciones de lectura pública según `supabase/schema.sql` (antes decía "6 secciones públicas"). CHANGELOG: se registran los PR #1 a #9, que no tenían entrada.
+
+## Mantenimiento sin cambio de versión — PR #1 a #9 (2026-10-18 a 2026-11-15)
+Fusionados en `main`; `package.json` se mantuvo en 3.9.1. La interfaz solo cambia en el PR #9.
+- **PR #1 (2026-10-18)** QA de despliegue y auditoría estática de las políticas RLS: GitHub Actions para validar el build y la estructura del esquema; documenta los requisitos de pruebas reales de autorización, despliegue y copia de seguridad (`docs/SECURITY_DEPLOYMENT.md`). No se tocó ninguna base Supabase.
+- **PR #2 (2026-10-18)** Gobierno: criterios de revisión jurídico-tecnológica en `docs/ASESOR_LEGAL_TECNOLOGICO.md`, con referencias desde `AGENTS.md` y `CLAUDE.md`. Pautas, no una auditoría ni certificación legal.
+- **PR #3 (2026-10-18)** Las pruebas Playwright (escritorio, móvil 390 px y sincronización simulada) pasan a ser controles obligatorios de CI. La simulación no equivale a probar RLS en PostgreSQL real.
+- **PR #4 (2026-10-19)** Protocolo de colaboración multi-IA (`docs/agent-workflow.md`) y referencias desde `AGENTS.md`/`CLAUDE.md`.
+- **PR #6 (2026-11-14)** Seguridad: `public.is_admin()` usa `search_path = ''`; validación estática reforzada del esquema (datos públicos/privados, documentos y escritura solo de administradores) y pruebas de regresión negativas en CI. Cambio de SQL propuesto en el repositorio, **no aplicado** a ninguna base.
+- **PR #7 (2026-11-14)** El flujo de Pages ejecuta el control estático RLS y las pruebas de regresión antes de construir y publicar; si fallan, no se despliega.
+- **PR #9 (2026-11-15)** Corrección: las coordenadas vacías o solo con espacios ya no se convierten en el punto 0,0 y `startDate` rechaza fechas imposibles (por ejemplo 2027-02-30). Pruebas nuevas en `tests/trip-input-validation.test.mjs` y paso en CI.
+
 ## 3.9.2 — 2026-11-28
 - Solo documentación (la app no cambia). **Memoria operativa permanente**: reglas obligatorias de continuidad en `AGENTS.md` (recuperar contexto, no duplicar trabajo, respetar decisiones, actualizar la memoria al terminar y registrar pruebas, bloqueos, pendientes y siguiente acción); nuevos `docs/MEMORIA_OPERATIVA.md` (estado vivo y bitácora) y `docs/DECISIONES.md` (decisiones confirmadas y pendientes); sección "Continuidad" del README (incluye el PR #10); `docs/agent-workflow.md` indica dónde vive el estado vivo.
 

@@ -41,20 +41,22 @@ npm i --prefix /tmp/leafletpkg leaflet@1.9.4   # Leaflet local para no depender 
 npm test
 ```
 
+Si el entorno ya trae Chromium (por ejemplo, un contenedor de agente), **no** ejecutes `playwright install`: instala la versión de `playwright` que calce con la revisión de `/opt/pw-browsers/chromium-<rev>` (1194 → `playwright==1.56.0`; 1243 → `playwright==1.63.0`). Las pruebas del contrato RLS no necesitan navegador: `node tests/security_schema.mjs`, `node --test tests/security_schema_regressions.mjs` y `node --test tests/trip-input-validation.test.mjs`. Son comprobaciones estáticas y unitarias; **no sustituyen** una prueba de RLS en una instancia real de Supabase (`docs/SECURITY_DEPLOYMENT.md`).
+
 ## Publicar en GitHub Pages (recomendado)
 
 El repositorio incluye `.github/workflows/pages.yml`: en cada push a `main` ejecuta el build y publica `dist/` en GitHub Pages. No hay que subir `dist/` (está en `.gitignore`).
 
-1. Crea un repositorio en GitHub, por ejemplo `travel-os` (público: GitHub Pages gratis requiere repositorio público; tus viajes, gastos y reservas viven en tu navegador, no en el repo).
+1. Crea un repositorio en GitHub, por ejemplo `Travel-OS` (público: GitHub Pages gratis requiere repositorio público; tus viajes, gastos y reservas viven en tu navegador, no en el repo).
 2. Sube el contenido de esta carpeta a la rama `main` (arrastrando los archivos en github.com → *Add file → Upload files*, o con `git push`). Ojo: al arrastrar, los navegadores suelen omitir la carpeta oculta `.github`. Si después de subir no aparece en el repositorio, créala con *Add file → Create new file*, escribe como nombre `.github/workflows/pages.yml` y pega el contenido de ese archivo.
 3. En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. Abre la pestaña **Actions**: el flujo "Publicar en GitHub Pages" corre solo (o ejecútalo con *Run workflow*). Al terminar, el sitio queda en `https://TU-USUARIO.github.io/travel-os/`.
+4. Abre la pestaña **Actions**: el flujo "Publicar en GitHub Pages" corre solo (o ejecútalo con *Run workflow*). Al terminar, el sitio queda en `https://TU-USUARIO.github.io/Travel-OS/`.
 
-El build toma la URL que entrega Pages y ajusta `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt` y todas las rutas de assets a la subruta del repositorio (por ejemplo `/travel-os/`) (verificado sirviendo el build bajo esa subruta: 0 errores, 0 recursos 404).
+El build toma la URL que entrega Pages y ajusta `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt` y todas las rutas de assets a la subruta del repositorio (por ejemplo `/Travel-OS/`) (verificado sirviendo el build bajo esa subruta: 0 errores, 0 recursos 404).
 
 **Dominio propio (opcional)**: en **Settings → Pages → Custom domain** escribe el dominio (por ejemplo `viajes.tudominio.cl`), crea en tu DNS el registro CNAME hacia `TU-USUARIO.github.io` y marca **Enforce HTTPS**. Luego, en **Settings → Secrets and variables → Actions → Variables**, crea `SITE_URL` = `https://viajes.tudominio.cl` y vuelve a ejecutar el flujo para que canonical y sitemap usen el dominio definitivo.
 
-**Diferencias con Vercel**: GitHub Pages no aplica los encabezados ni las redirecciones de `vercel.json` (no afectan a la app) y no crea URLs de vista previa. En un sitio de proyecto (`usuario.github.io/travel-os`) los buscadores solo leen el `robots.txt` de la raíz del dominio, no el de la subruta: no bloquea nada, pero el sitemap debe enviarse a mano en Search Console. Con dominio propio, `robots.txt` y sitemap quedan en la raíz y funcionan completos.
+**Diferencias con Vercel**: GitHub Pages no aplica los encabezados ni las redirecciones de `vercel.json` (no afectan a la app) y no crea URLs de vista previa. En un sitio de proyecto (`usuario.github.io/Travel-OS`) los buscadores solo leen el `robots.txt` de la raíz del dominio, no el de la subruta: no bloquea nada, pero el sitemap debe enviarse a mano en Search Console. Con dominio propio, `robots.txt` y sitemap quedan en la raíz y funcionan completos.
 
 ### Alternativa: Vercel
 
@@ -241,7 +243,7 @@ Tope de **74** si el ahorro se mide contra una referencia del propio proveedor (
 ## Seguridad y privacidad
 
 - Todo texto de usuario (y todo lo que llega de la base) pasa por `escapeHtml()` antes de `innerHTML`; las URLs se limitan a `http(s)`.
-- Base central: la clave publicable de Supabase es pública por diseño; la protección real son las reglas RLS (lectura pública solo de las 6 secciones públicas; lectura privada y toda escritura solo para `admins`). El build rechaza claves `service_role`/`secret`. Registro de usuarios desactivado.
+- Base central: la clave publicable de Supabase es pública por diseño; la protección real son las reglas RLS (lectura pública solo de `deals`, `dealNews`, `dealDiscarded` y `publicTrips`, siempre públicas, y de `meta`, `trips` e `imageUrls` de los viajes que el administrador publica; todo lo demás, incluidos `dealSettings` y `tripIndex`, y toda escritura solo para `admins`). El build rechaza claves `service_role`/`secret`. Registro de usuarios desactivado.
 - El enlace **↗ Compartir** codifica solo destino e itinerario (`#share=…`). No incluye gastos, reservas, documentos, ofertas, descartados, correo del informe, observaciones ni imágenes locales.
 - El dashboard descargado escapa todo el texto importado y lleva `noindex, nofollow`. El contenido del hash se valida y normaliza antes de usarlo; si es inválido, se ignora.
 - La vista compartida no guarda nada en el navegador de quien la abre.
@@ -268,7 +270,7 @@ Nota: es una aplicación de una sola URL indexable (`/`). Los datos del usuario 
 
 1. Agregar la propiedad:
    - con dominio propio: propiedad de **dominio** (registro TXT en el DNS);
-   - en `usuario.github.io/travel-os`: propiedad de **prefijo de URL** `https://TU-USUARIO.github.io/travel-os/`, verificada con la etiqueta HTML (se pega en `index.html`, se hace push y se pulsa Verificar).
+   - en `usuario.github.io/Travel-OS`: propiedad de **prefijo de URL** `https://TU-USUARIO.github.io/travel-os/`, verificada con la etiqueta HTML (se pega en `index.html`, se hace push y se pulsa Verificar).
 2. Enviar la URL del sitemap (`…/sitemap.xml`) en **Sitemaps** y confirmar estado "Correcto".
 3. **Inspección de URLs** → URL principal → "Probar URL publicada" → revisar captura renderizada → **Solicitar indexación**.
 4. A los días, revisar **Páginas** (indexadas / no indexadas), **Mejoras** (datos estructurados) y que la canónica elegida por Google coincida con la declarada.
