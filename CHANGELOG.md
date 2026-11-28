@@ -1,5 +1,8 @@
 # Cambios
 
+## 3.9.2 — 2026-11-28
+- Solo documentación (la app no cambia). **Memoria operativa permanente**: reglas obligatorias de continuidad en `AGENTS.md` (recuperar contexto, no duplicar trabajo, respetar decisiones, actualizar la memoria al terminar y registrar pruebas, bloqueos, pendientes y siguiente acción); nuevos `docs/MEMORIA_OPERATIVA.md` (estado vivo y bitácora) y `docs/DECISIONES.md` (decisiones confirmadas y pendientes); sección "Continuidad" del README (incluye el PR #10); `docs/agent-workflow.md` indica dónde vive el estado vivo.
+
 ## 3.9.1 — 2026-10-03
 - Solo documentación (la app no cambia). README: Inicio descrito como panel (sin itinerario ni mapa), mapa con 3 capas, temas actuales, `views-dash.js`, `mymaps.js` e `icons.js` en la arquitectura, 255 comprobaciones y repositorio de ejemplo `travel-os`. CHANGELOG 3.9.0: corregida la descripción del tema por defecto.
 
