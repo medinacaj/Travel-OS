@@ -274,16 +274,16 @@ Nota: es una aplicación de una sola URL indexable (`/`). Los datos del usuario 
 4. A los días, revisar **Páginas** (indexadas / no indexadas), **Mejoras** (datos estructurados) y que la canónica elegida por Google coincida con la declarada.
 5. Si cambia el dominio: actualizar `SITE_URL`, redirigir el anterior y reenviar el sitemap.
 
-## Continuidad y estado verificable · 21/11/2026
+## Continuidad y estado verificable
 
-**Propósito:** Planificador de viajes con itinerarios, mapas, reservas y presupuestos.
+**Propósito:** planificador de viajes con itinerarios, mapas, reservas y presupuestos. **Límite:** verificar integraciones reales y no asumir ofertas vigentes.
 
-**Límite:** Verificar integraciones reales y no asumir ofertas vigentes.
+El repositorio es la fuente oficial de continuidad; ningún agente o persona debe depender de un chat anterior. Antes de trabajar, leer en este orden:
 
-- **Código:** consultar la rama principal efectiva, PR y commits recientes; mantener el alcance propio del producto.
-- **Validación:** revisar CI vinculada al SHA; esta edición documental no prueba funcionalidades.
-- **Entorno:** una demo, el código fusionado o un CI verde no demuestran producción. Verificar el sitio real cuando corresponda.
-- **Siguiente paso:** resolver el último bloqueo de los issues y registrar rama, PR, SHA, pruebas, entorno realmente verificado y pendientes.
-- **Privacidad:** no exponer secretos ni datos personales; conservar datos ficticios de prueba.
+1. [`AGENTS.md`](AGENTS.md): reglas obligatorias (recuperar contexto, no duplicar trabajo, respetar decisiones y actualizar la memoria al terminar).
+2. [`docs/MEMORIA_OPERATIVA.md`](docs/MEMORIA_OPERATIVA.md): estado actual, pruebas, bloqueos, cambios pendientes y siguiente acción concreta.
+3. [`docs/DECISIONES.md`](docs/DECISIONES.md): decisiones confirmadas (no se cambian sin aprobación del propietario).
+4. Issues, PR y CI de GitHub vinculados al SHA actual.
 
-**Fuente oficial:** decisiones y documentación de este repositorio.
+- **Validación:** un CI verde, una demo o el código fusionado no demuestran producción; verificar el sitio real cuando corresponda.
+- **Privacidad:** no exponer secretos ni datos personales; usar datos ficticios en pruebas.

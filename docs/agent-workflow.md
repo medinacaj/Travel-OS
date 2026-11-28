@@ -5,7 +5,7 @@ Versión: 2026-10-19. **Alcance:** colaboración por tareas, sin orquestación a
 1. Identificar repositorio, rama predeterminada real, Issue y SHA actual; no asumir que se llama `main`.
 2. Leer `AGENTS.md` y el Issue. Consultar `CLAUDE.md`, la arquitectura y la documentación especializada **solo si aportan instrucciones relevantes**. Las instrucciones particulares y de seguridad del proyecto prevalecen sobre este protocolo genérico.
 3. Antes de modificar, identificar archivos afectados y criterios de aceptación; revisar primero el diff y pruebas relacionadas. Evitar leer todo el repositorio o copiar chats anteriores.
-4. Mantener decisiones duraderas en documentación existente; tareas, evidencias y pendientes en Issues/PR. No duplicar el estado vivo en varios archivos Markdown.
+4. Decisiones duraderas en `docs/DECISIONES.md`; tareas y evidencias detalladas en Issues/PR. El estado vivo se resume **solo** en `docs/MEMORIA_OPERATIVA.md` (con enlaces a Issues/PR), que se actualiza al cerrar cada tarea. No duplicarlo en otros archivos Markdown.
 
 ## Roles por defecto (intercambiables según tarea)
 - **ChatGPT/Codex — implementador:** una tarea delimitada, rama específica, cambios mínimos, pruebas y PR.
