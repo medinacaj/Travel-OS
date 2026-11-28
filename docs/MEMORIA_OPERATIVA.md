@@ -23,7 +23,7 @@ Estado vivo del proyecto para retomar el trabajo desde cualquier chat nuevo. **L
 | Supabase | No configurado (sin `SUPABASE_URL` ni `SUPABASE_ANON_KEY`). RLS verificado solo con pruebas estáticas; falta una prueba en una instancia autorizada (`docs/SECURITY_DEPLOYMENT.md`). |
 | Search Console | Pendiente del propietario (agregar la propiedad, enviar el sitemap y pedir la indexación). |
 | Issues abiertos | #8 Auditoría multidisciplinaria web v3.0 (P1/P2 pendientes). |
-| PR abiertos | #10 (continuidad en el README): este cambio lo incluye y lo reemplaza. |
+| PR abiertos | #11 memoria operativa (incluye el #10); #10 continuidad en el README (cerrar al fusionar el #11). |
 
 ## Pruebas: cómo correrlas y última línea base
 Comandos (los mismos de `.github/workflows/quality.yml`):
@@ -49,7 +49,7 @@ Entorno: `npm i --prefix /tmp/leafletpkg leaflet@1.9.4` y Playwright para Python
 
 ## Cambios pendientes
 Trabajo abierto que no se debe perder. Anotar rama, PR o archivo y su estado.
-- PR #10 `docs/readme-continuidad-20261121`: incluido en el PR de la memoria operativa. Cerrarlo cuando ese PR se fusione.
+- PR #10 `docs/readme-continuidad-20261121`: incluido en el PR #11. Cerrarlo cuando ese PR se fusione.
 - Ramas remotas ya fusionadas, que se pueden borrar si el propietario lo aprueba: `p1/cloud-security-and-ci-20261018`, `governance/legal-tech-review-20261018`, `p1/e2e-browser-ci-20261018`, `chore/multi-ai-handoff-2026-10`, `fix/supabase-rls-contract-20261113`, `ci/pages-security-gate-20261113`, `codex/fix-trip-input-validation-20261114`.
 - Diferencias documentales detectadas el 2026-10-04 y aún sin corregir en el README:
   - la instalación de pruebas dice `pip install playwright && python -m playwright install chromium` (ver arriba cómo es en contenedores);
@@ -60,14 +60,14 @@ Trabajo abierto que no se debe perder. Anotar rama, PR o archivo y su estado.
 - `package.json` sigue llamándose `ruta-ba-travel-os`, igual que los archivos `ruta-ba-*.html`. Es cosmético; no renombrar sin decisión del propietario.
 
 ## Siguiente acción concreta
-1. Propietario: revisar y fusionar el PR de la memoria operativa, cerrar el PR #10 y confirmar en el navegador que el sitio publicado carga.
+1. Propietario: revisar y fusionar el PR #11, cerrar el PR #10 y confirmar en el navegador que el sitio publicado carga.
 2. Agente: abrir un PR pequeño con las tres correcciones del README y las entradas faltantes del CHANGELOG (ver *Cambios pendientes*).
 3. Después, según la prioridad del propietario: Supabase (D-201/D-203), Search Console, protección de rama (P-03) o los P1 del Issue #8.
 
 ## Bitácora
 Entradas nuevas **arriba**, cada una de 5 líneas como máximo: fecha · agente · rama/PR/SHA · qué se hizo · pruebas · bloqueos · siguiente acción. No pegar logs ni transcripciones; enlazar el Issue, PR o corrida de CI.
 
-- **2026-11-28 · Claude · `claude/new-session-1t17st` (incluye PR #10).** Se crea la memoria operativa permanente: reglas en `AGENTS.md`, este archivo, `docs/DECISIONES.md`, la sección del README y el punto 4 de `docs/agent-workflow.md`. Versión 3.9.2. Pruebas: línea base completa en verde (ver arriba). Sin cambios en la app. Siguiente acción: la de arriba.
+- **2026-11-28 · Claude · `claude/new-session-1t17st`, PR #11 (incluye el #10).** Se crea la memoria operativa permanente: reglas en `AGENTS.md`, este archivo, `docs/DECISIONES.md`, la sección del README y el punto 4 de `docs/agent-workflow.md`. Versión 3.9.2. Pruebas: línea base completa en verde (ver arriba). Sin cambios en la app. Siguiente acción: la de arriba.
 - **2026-11-15 · PR #9 fusionado (`0076d98`).** Validación de coordenadas y fechas; CI y Pages en verde.
 - **2026-11-14 · PR #6 y #7 fusionados.** `is_admin()` con `search_path` vacío, pruebas de regresión RLS y Pages bloqueado si fallan. Issue #5 cerrado.
 - **2026-10-18/19 · PR #1–#4 fusionados.** QA de despliegue y auditoría estática de RLS, revisión jurídico-tecnológica, E2E y móvil en CI, protocolo multi-IA.
